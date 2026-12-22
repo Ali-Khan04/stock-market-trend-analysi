@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Outlook from "./Outlook";
 const API = "http://localhost:8000/api";
 const RANGES = { "1M": 21, "3M": 63, "6M": 126, "1Y": 252, "2Y": 600 };
 const get = async (u) => { const r = await fetch(API + u); if (!r.ok) throw 0; return r.json(); };
@@ -41,7 +42,6 @@ export default function Page() {
   const period = rows && (rows.at(-1).close / rows[0].close - 1) * 100;
   const num = (v) => (v == null ? "n/a" : v.toFixed(2));
   return (<main>
-    <p><a href="/report" style={{ color: "var(--a)" }}>Model report</a></p>
     <input aria-label="Search stocks" placeholder="Search a company or symbol, e.g. Tesla" value={q} style={{ width: "100%", cursor: "text" }}
       onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === "Enter" && hits[0] && pick(hits[0])} />
     {hits.map((h) => <button key={h.symbol} onClick={() => pick(h)} style={{ display: "block", width: "100%", textAlign: "left" }}>{h.symbol}: {h.name}</button>)}
@@ -51,6 +51,7 @@ export default function Page() {
     {rows && <>
       <h2 style={{ fontSize: "2rem" }}>{num(data.at(-1).close)} <span style={{ color: change >= 0 ? "#5fd0b5" : "#e58fb1" }}>{change >= 0 ? "+" : ""}{num(change)}%</span></h2>
       <nav style={{ display: "flex", gap: 8 }}>{Object.keys(RANGES).map((k) => <button key={k} aria-pressed={k === range} onClick={() => { setRange(k); setHover(); }}>{k}</button>)}</nav>
+      <div className="columns">
       <section>
         <small>{at.date}: close {num(at.close)}, <span className="a">20-day average {num(at.sma20)}</span>, <span className="b">50-day average {num(at.sma50)}</span></small>
         <Plot rows={rows} lines={[["close", "#e6edf7"], ["sma20", "#7aa2ff"], ["sma50", "#f2b84b"]]} hover={hover} setHover={setHover} />
@@ -59,16 +60,20 @@ export default function Page() {
         <small>RSI (14 days) {num(at.rsi)}. Above 70 is often read as overbought, below 30 as oversold.</small>
         <Plot rows={rows} lines={[["rsi", "#5fd0b5"]]} h={90} hover={hover} setHover={setHover} />
       </section>
+      <div>
       <section><h2>Key numbers</h2>
         <p>Change over {range}: {num(period)}%. 52-week range: {num(Math.min(...year))} to {num(Math.max(...year))} (closing prices).</p></section>
       <section><h2>Model outlook, next 5 trading days</h2>
         {ai === undefined && <p>Running models…</p>}
         {ai === null && <p>No model forecast for this symbol.</p>}
         {ai && <>
+          <Outlook ai={ai} closes={data.map((r) => r.close)} />
           <p>Expected daily volatility (LSTM): {num(ai.volatility.LSTM)}%. Past 20 days: {num(ai.recent_volatility)}%. {ai.volatility.LSTM > ai.recent_volatility ? "The model expects bigger swings." : "The model expects smaller swings."}</p>
           <p>Direction: no reliable signal. Our models tested no better than chance.</p>
         </>}
-        <small>Coursework only, not financial advice.</small></section>
+        <p><small>Coursework only, not financial advice.</small></p></section>
+      </div>
+      </div>
     </>}
   </main>);
 }

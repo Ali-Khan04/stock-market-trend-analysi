@@ -26,6 +26,7 @@ export default function Page() {
   const [symbol, setSymbol] = useState("AAPL"), [d, setD] = useState();
   useEffect(() => { fetch(API + "/results").then((x) => x.json()).then(setR).catch(() => setErr("Cannot reach the API on port 8000.")); }, []);
   useEffect(() => { fetch(API + "/study").then((x) => (x.ok ? x.json() : null)).then(setSt).catch(() => {}); }, []);
+  useEffect(() => { const go = () => setTab(decodeURIComponent(location.hash.slice(1)) || "Overview"); go(); addEventListener("hashchange", go); return () => removeEventListener("hashchange", go); }, []);
   async function predict() {
     setD(); setErr("");
     try { const x = await fetch(`${API}/live/${encodeURIComponent(symbol)}`); if (!x.ok) throw 0; setD(await x.json()); }
@@ -36,7 +37,6 @@ export default function Page() {
   return (<main>
     <h1>Stock-market trend analysis</h1>
     <p>Direction and volatility of S&amp;P 500 stocks over the next 5 trading days.</p>
-    <nav>{TABS.map((t) => <button key={t} aria-pressed={t === tab} onClick={() => setTab(t)}>{t}</button>)}</nav>
 
     {tab === "Overview" && <>
       <section><h2>Findings</h2>
