@@ -96,7 +96,8 @@ net, history["Volatility LSTM"], _ = fit("LSTM", vol, False, "lstm_vol"); vp["LS
 volatility = {k: {"r2": M.r2_score(vol[te], p), "mae": M.mean_absolute_error(vol[te], p)} for k, p in vp.items()}
 
 win = max(models, key=lambda k: models[k]["val_auc"])
-vwin = max(("XGBoost","LSTM"), key=lambda k: history["Volatility LSTM"] and volatility[k]["r2"])
+val_r2 = {"LSTM": max(h["score"] for h in history["Volatility LSTM"]), "XGBoost": M.r2_score(vol[va], xv.predict(X[va]))}
+vwin = max(val_r2, key=val_r2.get)   # chosen on validation, never test
 yearly = df.iloc[np.flatnonzero(known.values)].assign(u=lambda d: d.fwd > 0).groupby(lambda i: df.date[i].year).u.mean()
 json.dump({"quality": quality, "split": {"train": len(tr), "validation": len(va), "test": len(te)},
     "up_share": {str(k): v for k, v in yearly.items()}, "baseline": max(y[te].mean(), 1-y[te].mean()),

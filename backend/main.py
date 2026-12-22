@@ -20,6 +20,9 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET"])
 @app.get("/api/results")
 def get_results(): return results
 
+@app.get("/api/study")
+def study(): return json.load(open(OUT / "study.json"))
+
 @app.get("/api/live/{ticker}")
 def live(ticker: str):
     symbol = ticker.strip().upper().replace(".", "-")

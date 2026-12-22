@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 const API = "http://localhost:8000/api";
 const C = ["#7aa2ff", "#f2b84b", "#5fd0b5", "#e58fb1", "#93a4bd"];
-const TABS = ["Overview", "Data", "Models", "Volatility", "Backtest", "Predict"];
+const TABS = ["Overview", "Study", "Data", "Models", "Volatility", "Backtest", "Predict"];
 const f = (v) => (typeof v === "number" ? (Number.isInteger(v) ? v.toLocaleString() : v.toFixed(3)) : v);
 
 function Chart({ title, series }) {
@@ -22,9 +22,10 @@ function Table({ title, rows }) {
 }
 
 export default function Page() {
-  const [r, setR] = useState(), [tab, setTab] = useState("Overview"), [err, setErr] = useState("");
+  const [st, setSt] = useState(), [r, setR] = useState(), [tab, setTab] = useState("Overview"), [err, setErr] = useState("");
   const [symbol, setSymbol] = useState("AAPL"), [d, setD] = useState();
   useEffect(() => { fetch(API + "/results").then((x) => x.json()).then(setR).catch(() => setErr("Cannot reach the API on port 8000.")); }, []);
+  useEffect(() => { fetch(API + "/study").then((x) => (x.ok ? x.json() : null)).then(setSt).catch(() => {}); }, []);
   async function predict() {
     setD(); setErr("");
     try { const x = await fetch(`${API}/live/${encodeURIComponent(symbol)}`); if (!x.ok) throw 0; setD(await x.json()); }
@@ -43,6 +44,10 @@ export default function Page() {
         <p>Best volatility model: <b>{r.vol_winner}</b> (test R² {f(r.volatility[r.vol_winner].r2)}, naive baseline {f(r.volatility["Naive (past 20 days)"].r2)}).</p>
         <p>Majority-class accuracy to beat: {f(r.baseline)}.</p></section>
       <Table title="Dataset split (rows)" rows={{ Samples: r.split }} /></>}
+
+    {tab === "Study" && (st ? <>
+      <section><h2>Which decisions can price and volume history support?</h2>{st.findings.map((t) => <p key={t}>{t}</p>)}</section>
+      {Object.entries(st.tables).map(([t, rows]) => <Table key={t} title={t} rows={rows} />)}</> : <p>Run backend/study.py first.</p>)}
 
     {tab === "Data" && <>
       <Table title="Data quality" rows={{ "S&P 500, 2013-2018": r.quality }} />

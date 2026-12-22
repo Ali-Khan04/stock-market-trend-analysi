@@ -1,0 +1,249 @@
+{
+  "findings": [
+    "Volatility: LSTM minus HAR on validation R2 has 95% CI 0.059 to 0.114, so LSTM is recommended.",
+    "Beats the median stock: Logistic chosen on validation, test AUC 0.495 (95% CI 0.481 to 0.510).",
+    "Top 20% volatility flag: XGBoost chosen on validation, test AUC 0.749 (95% CI 0.736 to 0.761).",
+    "Recent data: 409 of 504 original tickers still downloadable (survivorship bias)."
+  ],
+  "tables": {
+    "Volatility forecast (R2, log scale)": {
+      "Past 20 days (raw)": {
+        "validation": -0.10851806616073212,
+        "test": -0.07330879433502191,
+        "test 95% CI": "-0.136 to -0.027",
+        "test MAE": 0.48475014375495384
+      },
+      "EWMA (calibrated)": {
+        "validation": 0.1331891409942879,
+        "test": 0.15110995497327773,
+        "test 95% CI": "0.126 to 0.172",
+        "test MAE": 0.43216784798474034
+      },
+      "HAR": {
+        "validation": 0.1186495886720953,
+        "test": 0.1324999657114624,
+        "test 95% CI": "0.105 to 0.151",
+        "test MAE": 0.43843876862631975
+      },
+      "XGBoost": {
+        "validation": 0.15437007663191937,
+        "test": 0.17285621913542704,
+        "test 95% CI": "0.151 to 0.186",
+        "test MAE": 0.42790662968576054
+      },
+      "LSTM": {
+        "validation": 0.2055879978287155,
+        "test": 0.2191184559757362,
+        "test 95% CI": "0.196 to 0.236",
+        "test MAE": 0.41412487058035924
+      }
+    },
+    "Beats the median stock": {
+      "Logistic": {
+        "validation AUC": 0.511528977343435,
+        "test AUC": 0.49534069217625226,
+        "test 95% CI": "0.481 to 0.510"
+      },
+      "XGBoost": {
+        "validation AUC": 0.5084699613397226,
+        "test AUC": 0.5012770151675614,
+        "test 95% CI": "0.490 to 0.512"
+      }
+    },
+    "Top 20% volatility flag": {
+      "Logistic": {
+        "validation AUC": 0.7218894007499793,
+        "test AUC": 0.7414144074529985,
+        "test 95% CI": "0.728 to 0.754",
+        "recall": 0.7143177486265276,
+        "precision": 0.33522757169166006,
+        "cost per row": 0.5715765999144009,
+        "cost if flag all": 0.7990899466132048,
+        "cost if flag none": 1.004550266933976
+      },
+      "XGBoost": {
+        "validation AUC": 0.731224089497198,
+        "test AUC": 0.7490734845902183,
+        "test 95% CI": "0.736 to 0.761",
+        "recall": 0.7439735396344882,
+        "precision": 0.3264778961352063,
+        "cost per row": 0.5655508751379722,
+        "cost if flag all": 0.7990899466132048,
+        "cost if flag none": 1.004550266933976
+      },
+      "Past volatility only": {
+        "validation AUC": 0.6987185984894124,
+        "test AUC": 0.7222291515086797,
+        "test 95% CI": "0.708 to 0.737",
+        "recall": 0.7487386478304743,
+        "precision": 0.3073170731707317,
+        "cost per row": 0.5914671231950983,
+        "cost if flag all": 0.7990899466132048,
+        "cost if flag none": 1.004550266933976
+      }
+    },
+    "Original up/down task": {
+      "XGBoost": {
+        "test AUC": 0.4858268919186493,
+        "test 95% CI": "0.465 to 0.511"
+      },
+      "LSTM": {
+        "test AUC": 0.4846036816124101,
+        "test 95% CI": "0.464 to 0.509"
+      },
+      "GRU": {
+        "test AUC": 0.4804943430250212,
+        "test 95% CI": "0.461 to 0.505"
+      }
+    },
+    "SHAP: risk flag (XGBoost)": {
+      "vol20_rank": {
+        "mean |SHAP|": 0.5318726897239685
+      },
+      "range_rank": {
+        "mean |SHAP|": 0.33111241459846497
+      },
+      "har22": {
+        "mean |SHAP|": 0.1295827031135559
+      },
+      "vol20": {
+        "mean |SHAP|": 0.10364209860563278
+      },
+      "har1": {
+        "mean |SHAP|": 0.08070632815361023
+      },
+      "har5": {
+        "mean |SHAP|": 0.05809153616428375
+      },
+      "rsi14_rank": {
+        "mean |SHAP|": 0.05176939815282822
+      },
+      "vol_ratio_rank": {
+        "mean |SHAP|": 0.04682736098766327
+      }
+    },
+    "SHAP: volatility (XGBoost)": {
+      "range": {
+        "mean |SHAP|": 0.12382287532091141
+      },
+      "vol20": {
+        "mean |SHAP|": 0.1187790185213089
+      },
+      "rsi14": {
+        "mean |SHAP|": 0.028302863240242004
+      },
+      "sma50": {
+        "mean |SHAP|": 0.022425422444939613
+      },
+      "vol_ratio": {
+        "mean |SHAP|": 0.020780421793460846
+      },
+      "sma10": {
+        "mean |SHAP|": 0.01954338513314724
+      },
+      "ret1": {
+        "mean |SHAP|": 0.013067428953945637
+      },
+      "macd": {
+        "mean |SHAP|": 0.010716148652136326
+      }
+    },
+    "Permutation importance: risk flag (Logistic)": {
+      "vol20_rank": {
+        "AUC drop": 0.06951148120359651
+      },
+      "range_rank": {
+        "AUC drop": 0.05523674583157071
+      },
+      "har22": {
+        "AUC drop": 0.005685405111151343
+      },
+      "har1": {
+        "AUC drop": 0.002010060252491804
+      },
+      "rsi14_rank": {
+        "AUC drop": 0.0016427402283085701
+      },
+      "vol_ratio_rank": {
+        "AUC drop": 0.0009281580455376229
+      },
+      "sma50_rank": {
+        "AUC drop": 0.0005786165840412361
+      },
+      "rsi14": {
+        "AUC drop": 0.00044303432261871833
+      }
+    },
+    "Errors by year and volatility (test)": {
+      "year 2017": {
+        "rows": 78202,
+        "LSTM vol MAE": 0.41091369933345784,
+        "risk AUC": 0.7549262685168256
+      },
+      "year 2018": {
+        "rows": 10584,
+        "LSTM vol MAE": 0.43785125132962016,
+        "risk AUC": 0.7055433856547147
+      },
+      "calm": {
+        "rows": 43322,
+        "LSTM vol MAE": 0.4181444866780542,
+        "risk AUC": 0.6310805560438119
+      },
+      "medium": {
+        "rows": 25065,
+        "LSTM vol MAE": 0.4066087612343332,
+        "risk AUC": 0.6500638224544414
+      },
+      "volatile": {
+        "rows": 20399,
+        "LSTM vol MAE": 0.41482360444838223,
+        "risk AUC": 0.6900580918244923
+      }
+    },
+    "Out-of-time check, April 2025 onwards": {
+      "HAR vol R2": {
+        "value": 0.17286132834320223
+      },
+      "XGBoost vol R2": {
+        "value": 0.2025555783986993
+      },
+      "LSTM vol R2": {
+        "value": 0.2632795907254629
+      },
+      "risk AUC": {
+        "value": 0.7757099024326365
+      },
+      "beat-median AUC": {
+        "value": 0.5009359746181263
+      }
+    },
+    "Errors by year, recent data": {
+      "year 2025": {
+        "rows": 69713,
+        "LSTM vol MAE": 0.3993441620011746,
+        "risk AUC": 0.7591542098413214
+      },
+      "year 2026": {
+        "rows": 97416,
+        "LSTM vol MAE": 0.39713447872125107,
+        "risk AUC": 0.7872058000288994
+      },
+      "calm": {
+        "rows": 19755,
+        "LSTM vol MAE": 0.3936825381759042,
+        "risk AUC": 0.6455604546204035
+      },
+      "medium": {
+        "rows": 46697,
+        "LSTM vol MAE": 0.3913387456706362,
+        "risk AUC": 0.6615909609161047
+      },
+      "volatile": {
+        "rows": 100677,
+        "LSTM vol MAE": 0.4020301359441639,
+        "risk AUC": 0.73447031087816
+      }
+    }
+  }
+}

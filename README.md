@@ -12,3 +12,8 @@ Predicts 5-day direction and volatility of S&P 500 stocks (PyTorch, XGBoost, Fas
 ## Results (test set)
 - Volatility: LSTM R² 0.219, XGBoost 0.173, naive -0.073
 - Direction: no better than chance (XGBoost AUC 0.486)
+
+## Study findings
+- Volatility: LSTM recommended (test R2 0.219, HAR 0.133; from April 2025: 0.263)
+- Top-20% risk flag: XGBoost test AUC 0.749 (from April 2025: 0.776)
+- Beat-the-median and up/down: no usable signal
