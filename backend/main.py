@@ -41,3 +41,6 @@ def live(ticker: str):
         "direction": {k: {"score": q, "call": "Up" if q > results["models"][k]["threshold"] else "Down"} for k, q in p.items()},
         "volatility": {k: float(np.exp(q) - 1e-4) * 100 for k, q in v.items()},
         "recent_volatility": float(g.vol20.iloc[-1]) * 100}
+
+from analyser import router
+app.include_router(router)
