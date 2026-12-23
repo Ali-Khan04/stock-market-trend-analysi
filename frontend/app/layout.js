@@ -1,6 +1,6 @@
 import "./globals.css";
 export const metadata = { title: "Stock-Market Trend Analysis" };
-const REPORT = ["Overview", "Study", "Data", "Models", "Volatility", "Backtest", "Predict"];
+const REPORT = ["Overview", "Data", "Models", "Volatility", "Backtest", "Predict"];
 export default function Layout({ children }) {
   return (<html lang="en"><body>
     <header><strong>Stock-Market Trend Analysis</strong><small>S&amp;P 500 volatility and risk study</small></header>
