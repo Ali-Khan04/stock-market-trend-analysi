@@ -4,7 +4,6 @@ const API = "http://localhost:8000/api";
 const C = ["#7aa2ff", "#f2b84b", "#5fd0b5", "#e58fb1", "#93a4bd"];
 const TABS = [
   "Overview",
-  "Study",
   "Data",
   "Models",
   "Volatility",
@@ -176,8 +175,15 @@ export default function Page() {
             rows={{ Share: r.up_share }}
           />
           <section>
-            <h2>Input features</h2>
-            <p>{r.features.join(", ")}</p>
+            <h2>Dataset columns</h2>
+            <p>date, open, high, low, close, volume, Name</p>
+          </section>
+          <section>
+            <h2>Classes (created from future closing prices)</h2>
+            <p>Direction: Up, Not up</p>
+            <p>Risk flag: Risky, Not risky</p>
+            <p>Beats median stock: Yes, No</p>
+            <p>Volatility has no classes because it is a number (regression).</p>
           </section>
         </>
       )}
