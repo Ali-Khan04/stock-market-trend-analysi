@@ -11,7 +11,7 @@ def search(q: str):
 
 @router.get("/api/history/{ticker}")
 def history(ticker: str):
-    h = yf.Ticker(ticker.upper()).history(period="2y", auto_adjust=True)
+    h = yf.Ticker(ticker.upper()).history(period="2y", auto_adjust=True).dropna(subset=["Close"])
     if len(h) < 60: raise HTTPException(404, "No price data")
     c = h.Close; d = c.diff()
     up, down = d.clip(lower=0).rolling(14).mean(), (-d.clip(upper=0)).rolling(14).mean()
